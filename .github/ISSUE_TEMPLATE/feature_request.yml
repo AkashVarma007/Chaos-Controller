@@ -1,0 +1,61 @@
+name: Feature request
+description: Suggest a new failure mode, panel, or capability
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome. Proposals that describe a real reliability concept —
+        a failure mode, a mitigation, a signal worth watching — are the most
+        likely to land.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of addition?
+      options:
+        - A new chaos action / failure mode (Red)
+        - A new observability or mitigation panel (Blue)
+        - A new built-in scenario
+        - A backend metric or endpoint
+        - Tooling, build, or developer experience
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing today
+      description: Describe the gap, not the solution.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like to see
+      description: |
+        For a new failure mode, be concrete about the state it should change —
+        e.g. "raises `apiLatency` to 900 ms for 20 s, then decays" — and what
+        the Blue Team should be able to observe.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This stays a simulation — it does not generate real network traffic or touch real infrastructure
+          required: true
+        - label: I searched existing issues for a duplicate
+          required: true

@@ -1,0 +1,61 @@
+{
+  "name": "chaos-controller",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser-based chaos engineering console: a Red Team panel that injects failures into a simulated distributed system and a Blue Team dashboard that watches it break and recover.",
+  "keywords": [
+    "chaos-engineering",
+    "observability",
+    "sre",
+    "resilience",
+    "simulation",
+    "react",
+    "typescript",
+    "encore"
+  ],
+  "author": "Akash Varma",
+  "license": "MIT",
+  "homepage": "https://github.com/AkashVarma007/Chaos-Controller#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AkashVarma007/Chaos-Controller.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AkashVarma007/Chaos-Controller/issues"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@egjs/react-grid": "1.18.0",
+    "clsx": "2.1.1",
+    "framer-motion": "12.23.24",
+    "lucide-react": "0.552.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "recharts": "3.3.0",
+    "zustand": "5.0.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.16",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@vitejs/plugin-react": "5.1.0",
+    "autoprefixer": "10.4.21",
+    "postcss": "8.5.6",
+    "tailwindcss": "4.1.16",
+    "typescript": "5.9.3",
+    "vite": "7.2.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "motion-dom": "12.23.23",
+      "motion-utils": "12.23.6"
+    }
+  },
+  "packageManager": "pnpm@10.30.3"
+}
