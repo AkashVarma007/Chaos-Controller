@@ -18,6 +18,7 @@
 **🎯 A two-sided chaos engineering console. Break a distributed system from the Red Team panel, then watch the Blue Team's circuit breakers, token buckets and autoscalers fight back. Every failure is simulated in your browser — no cluster, no cloud bill, no blast radius.**
 
 <p align="center">
+  <a href="#-status--limitations"><img alt="Status: work in progress" src="https://img.shields.io/badge/status-work%20in%20progress-f59f00?style=flat-square" /></a>
   <a href="#-license"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2bf07f?style=flat-square" /></a>
   <a href="#-safety-model"><img alt="Failures are simulated only" src="https://img.shields.io/badge/failures-simulated%20only-e8590c?style=flat-square" /></a>
   <a href="#-architecture"><img alt="React 19.2" src="https://img.shields.io/badge/React-19.2-61DAFB?style=flat-square&logo=react&logoColor=white" /></a>
@@ -36,11 +37,54 @@
 > what the error budget does about it. Nothing real breaks, so you can break it
 > as often as you like.
 
+> **⚠️ Project status — early work-in-progress.** This is an actively developed
+> portfolio / learning project, not a finished product. **Working today:** the
+> client-side simulation core — timed failure state machines, a real token-bucket
+> rate limiter, circuit breaker, autoscaler, and SLO / cost model — plus an
+> optional Encore.ts metrics backend. **Not done yet:** there are no frontend
+> tests, several panels are staged with placeholder data, and a few controls are
+> inert. The full, honest breakdown is in
+> [Status & limitations](#-status--limitations) — please read it before judging
+> completeness. **But do explore** — WIP is not off-limits.
+> [Try the client-only simulator in 60 seconds ↓](#-try-it-in-60-seconds)
+
 <div align="center">
 
-[Repository map](#-repository-map) • [Toolkit](#-the-chaos-toolkit) • [Architecture](#-architecture) • [Quick Start](#-quick-start) • [Development](#-working-with-it) • [Safety](#-safety-model) • [Status](#-status--limitations) • [License](#-license)
+[Try it](#-try-it-in-60-seconds) • [Repository map](#-repository-map) • [Toolkit](#-the-chaos-toolkit) • [Architecture](#-architecture) • [Quick Start](#-quick-start) • [Development](#-working-with-it) • [Safety](#-safety-model) • [Status](#-status--limitations) • [License](#-license)
 
 </div>
+
+---
+
+<a id="-try-it-in-60-seconds"></a>
+
+## 🎪 Try it in 60 seconds (client-only)
+
+No backend, no cloud, no config — the simulator runs entirely in your browser.
+This is the fastest way to see where the project is headed.
+
+```bash
+git clone https://github.com/AkashVarma007/Chaos-Controller.git
+cd Chaos-Controller && pnpm install && pnpm dev
+```
+
+Open <http://localhost:5173>, then **click "Full Chaos Dashboard" in the header.**
+That view is the fully client-side simulator and needs no server. (The default
+Blue Team view expects the optional backend and shows a metrics error until you
+start one — [that is expected](#-quick-start), not a bug.)
+
+Then poke at it:
+
+- **Fire a red attack** — *Traffic Flood* or *Kill Database*. Latency and queue
+  charts move within a second; the event log appends a timestamped line.
+- **Flip a blue mitigation** — open the *circuit breaker* or tighten the *rate
+  limiter*, and the next tick visibly reacts to it.
+- **Run a scenario** — *Traffic Flood + Autoscale* plays a scripted incident end
+  to end, then auto-stops.
+
+That is the high-level direction. The [toolkit](#-the-chaos-toolkit) breaks down
+every action, and [Status](#-status--limitations) is honest about what is real
+versus staged today.
 
 ---
 
@@ -363,8 +407,9 @@ Verified on the current commit:
 - `cd server && npm run typecheck` — clean.
 - Zero `TODO`, `FIXME`, or `@ts-ignore` markers anywhere in `src/`.
 
-This is a portfolio and learning project, and the honest state is that the
-simulation core is solid while parts of the surrounding UI are staged. Known
+This is an **actively work-in-progress** portfolio and learning project. The
+honest state: the simulation core is solid, while parts of the surrounding UI
+are staged and there is **no automated frontend test coverage yet**. Known
 gaps, in rough order of how much they'd matter to you:
 
 **Testing and tooling**
